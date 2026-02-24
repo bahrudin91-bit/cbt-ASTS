@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CBT MTS Al-Ikhwan Klitih</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Poppins', sans-serif; }
+    .page { display: none; }
+    .page.active { display: flex; }
+    .radio-option:has(input:checked) { background: #3b82f6; color: white; border-color: #3b82f6; }
+    .radio-option:has(input:checked) .radio-circle { background: white; border-color: white; }
+    .radio-option:has(input:checked) .radio-circle::after { background: #3b82f6; }
+    .radio-circle::after { content: ''; width: 10px; height: 10px; border-radius: 50%; display: none; }
+    .radio-option:has(input:checked) .radio-circle::after { display: block; }
+    .question-nav-btn { transition: all 0.2s; }
+    .question-nav-btn.current { background: #3b82f6; color: white; }
+    .question-nav-btn.answered { background: #22c55e; color: white; }
+    .question-nav-btn.doubt { background: #f97316; color: white; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-in { animation: fadeIn 0.3s ease-out; }
+    .modal-overlay { background: rgba(0,0,0,0.5); }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 overflow-auto"><!-- ROLE SELECTION PAGE -->
+  <div id="roleSelectPage" class="page active flex-col items-center justify-center min-h-full p-4">
+   <div class="w-full max-w-md">
+    <div class="text-center mb-8 fade-in">
+     <div class="bg-white rounded-full w-24 h-24 mx-auto mb-4 flex items-center justify-center shadow-lg overflow-hidden"><img src="https://freeimage.host/i/KQLmjO7" alt="Logo" class="w-20 h-20 object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-16 h-16 text-blue-600\' fill=\'currentColor\' viewBox=\'0 0 24 24\'><path d=\'M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z\'/></svg>';" loading="lazy">
+     </div>
+     <h1 class="text-2xl font-bold text-white mb-1">MTS Al-Ikhwan Klitih</h1>
+     <p class="text-blue-200 text-sm">Computer Based Test</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-2xl p-8 fade-in space-y-4">
+     <h2 class="text-2xl font-semibold text-gray-800 text-center mb-6">Pilih Peran</h2><button onclick="selectRole('student')" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg hover:shadow-xl flex items-center justify-center gap-3">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C6.5 6.253 2 10.998 2 16.5S6.5 26.5 12 26.5s10-4.745 10-10.5S17.5 6.253 12 6.253z" />
+      </svg> Siswa - Mulai Ujian </button> <button onclick="selectRole('admin')" class="w-full bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg hover:shadow-xl flex items-center justify-center gap-3">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+      </svg> Admin - Lihat Hasil </button>
+    </div>
+    <p class="text-center text-blue-200 text-xs mt-6">© 2024 MTS Al-Ikhwan Klitih. All rights reserved.</p>
+   </div>
+  </div><!-- ADMIN LOGIN PAGE -->
+  <div id="adminLoginPage" class="page flex-col items-center justify-center min-h-full p-4">
+   <div class="w-full max-w-md">
+    <div class="text-center mb-8 fade-in">
+     <div class="bg-purple-100 rounded-full w-24 h-24 mx-auto mb-4 flex items-center justify-center shadow-lg">
+      <svg class="w-12 h-12 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+      </svg>
+     </div>
+     <h1 class="text-2xl font-bold text-white mb-1">Admin Panel</h1>
+     <p class="text-blue-200 text-sm">Lihat Hasil Ujian Siswa</p>
+    </div>
+    <div class="bg-white rounded-2xl shadow-2xl p-8 fade-in">
+     <h2 class="text-2xl font-semibold text-gray-800 text-center mb-6">Login Admin</h2>
+     <div class="space-y-4">
+      <div class="relative">
+       <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+       </div><input type="text" id="adminUsername" placeholder="Username" class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition-colors">
+      </div>
+      <div class="relative">
+       <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+       </div><input type="password" id="adminPassword" placeholder="Password" class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-purple-500 focus:outline-none transition-colors">
+      </div>
+      <p class="text-xs text-gray-500 text-center">(Username: admin, Password: admin)</p><button onclick="handleAdminLogin()" class="w-full bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 text-white font-semibold py-3 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg hover:shadow-xl mt-6">Login</button> <button onclick="backToRole()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-3 rounded-xl transition-colors">Kembali</button>
+     </div>
+    </div>
+   </div>
+  </div><!-- LOGIN PAGE -->
+  <div id="loginPage" class="page flex-col items-center justify-center min-h-full p-4">
+   <div class="w-full max-w-md"><!-- Header -->
+    <div class="text-center mb-8 fade-in">
+     <div class="bg-white rounded-full w-24 h-24 mx-auto mb-4 flex items-center justify-center shadow-lg overflow-hidden"><img src="https://freeimage.host/i/KQLmjO7" alt="Logo" class="w-20 h-20 object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-16 h-16 text-blue-600\' fill=\'currentColor\' viewBox=\'0 0 24 24\'><path d=\'M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z\'/></svg>';" loading="lazy">
+     </div>
+     <h1 class="text-2xl font-bold text-white mb-1">MTS Al-Ikhwan Klitih</h1>
+     <p class="text-blue-200 text-sm">Computer Based Test</p>
+    </div><!-- Login Card -->
+    <div class="bg-white rounded-2xl shadow-2xl p-8 fade-in" style="animation-delay: 0.1s">
+     <h2 class="text-2xl font-semibold text-gray-800 text-center mb-6">Selamat Datang</h2>
+     <p class="text-gray-500 text-center text-sm mb-6">Silakan masuk untuk memulai ujian</p>
+     <div class="space-y-4">
+      <div class="relative">
+       <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+       </div><input type="text" id="loginName" placeholder="Nama Lengkap" class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors">
+      </div>
+      <div class="relative">
+       <div class="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+        </svg>
+       </div><select id="loginClass" class="w-full pl-12 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:border-blue-500 focus:outline-none transition-colors appearance-none bg-white"> <option value="">Pilih Kelas</option> <option value="VIII-A">VIII-A</option> <option value="VIII-B">VIII-B</option> <option value="VIII-C">VIII-C</option> <option value="VIII-D">VIII-D</option> </select>
+      </div><button onclick="handleLogin()" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-3 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg hover:shadow-xl mt-6"> Login </button> <button onclick="backToRole()" class="w-full bg-gray-200 hover:bg-gray-300 text-gray-700 font-medium py-3 rounded-xl transition-colors">Kembali</button>
+     </div>
+    </div>
+    <p class="text-center text-blue-200 text-xs mt-6">© 2024 MTS Al-Ikhwan Klitih. All rights reserved.</p>
+   </div>
+  </div><!-- CONFIRMATION PAGE -->
+  <div id="confirmPage" class="page flex-col min-h-full"><!-- Header -->
+   <header class="bg-blue-700 text-white py-4 px-6 shadow-lg">
+    <div class="flex items-center justify-between max-w-6xl mx-auto">
+     <div class="flex items-center gap-3">
+      <div class="bg-white rounded-full w-10 h-10 flex items-center justify-center overflow-hidden"><img src="https://freeimage.host/i/KQLmjO7" alt="Logo" class="w-8 h-8 object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-6 h-6 text-blue-600\' fill=\'currentColor\' viewBox=\'0 0 24 24\'><path d=\'M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z\'/></svg>';" loading="lazy">
+      </div>
+      <div>
+       <h1 class="font-semibold text-lg">Assesmen Sumatif Tengah Semester</h1>
+       <p class="text-blue-200 text-xs">MTS Al-Ikhwan Klitih</p>
+      </div>
+     </div>
+     <div class="flex items-center gap-2 bg-blue-600 px-4 py-2 rounded-lg">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+      </svg><span id="confirmUsername" class="text-sm font-medium">Peserta</span>
+     </div>
+    </div>
+   </header><!-- Content -->
+   <div class="flex-1 p-6 overflow-auto">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-6"><!-- Info Panel -->
+     <div class="bg-white rounded-2xl shadow-xl p-6 fade-in relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 opacity-5">
+       <svg class="w-48 h-48" fill="currentColor" viewbox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z" />
+       </svg>
+      </div>
+      <div class="relative z-10">
+       <div class="bg-blue-100 text-blue-700 px-4 py-2 rounded-lg inline-block mb-4"><span class="text-sm font-medium">ASTS 2025/2026</span>
+       </div>
+       <h2 class="text-xl font-bold text-gray-800 mb-4">Petunjuk Ujian</h2>
+       <ul class="space-y-3 text-gray-600 text-sm">
+        <li class="flex items-start gap-2"><span class="text-blue-500 mt-1">✓</span> <span>Pastikan data diri Anda sudah benar sebelum memulai ujian</span></li>
+        <li class="flex items-start gap-2"><span class="text-blue-500 mt-1">✓</span> <span>Ujian terdiri dari 50 soal pilihan ganda</span></li>
+        <li class="flex items-start gap-2"><span class="text-blue-500 mt-1">✓</span> <span>Waktu pengerjaan adalah 90 menit</span></li>
+        <li class="flex items-start gap-2"><span class="text-blue-500 mt-1">✓</span> <span>Klik tombol "Ragu-Ragu" jika belum yakin dengan jawaban</span></li>
+        <li class="flex items-start gap-2"><span class="text-blue-500 mt-1">✓</span> <span>Jawaban tersimpan otomatis saat Anda memilih</span></li>
+       </ul>
+      </div>
+     </div><!-- Form Panel -->
+     <div class="bg-white rounded-2xl shadow-xl p-6 fade-in" style="animation-delay: 0.1s">
+      <h2 class="text-xl font-bold text-gray-800 mb-6">Konfirmasi Data Peserta</h2>
+      <div class="space-y-4">
+       <div><label class="text-sm text-gray-600 mb-1 block">Nama Lengkap</label> <input type="text" id="confirmName" readonly class="w-full px-4 py-2 bg-gray-100 border border-gray-200 rounded-lg text-gray-700">
+       </div>
+       <div class="grid grid-cols-2 gap-4">
+        <div><label class="text-sm text-gray-600 mb-1 block">Jenis Kelamin</label> <select id="confirmGender" class="w-full px-4 py-2 border border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none"> <option value="L">Laki-laki</option> <option value="P">Perempuan</option> </select>
+        </div>
+       </div>
+       <div><label class="text-sm text-gray-600 mb-1 block">Asal Sekolah</label> <input type="text" value="MTS Al-Ikhwan Klitih" readonly class="w-full px-4 py-2 bg-gray-100 border border-gray-200 rounded-lg text-gray-700">
+       </div>
+       <div><label class="text-sm text-gray-600 mb-1 block">Tanggal Lahir</label>
+        <div class="grid grid-cols-3 gap-2"><select id="birthDay" class="px-3 py-2 border border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none text-sm"> <option value="">Hari</option> </select> <select id="birthMonth" class="px-3 py-2 border border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none text-sm"> <option value="">Bulan</option> <option value="1">Januari</option> <option value="2">Februari</option> <option value="3">Maret</option> <option value="4">April</option> <option value="5">Mei</option> <option value="6">Juni</option> <option value="7">Juli</option> <option value="8">Agustus</option> <option value="9">September</option> <option value="10">Oktober</option> <option value="11">November</option> <option value="12">Desember</option> </select> <select id="birthYear" class="px-3 py-2 border border-gray-200 rounded-lg focus:border-blue-500 focus:outline-none text-sm"> <option value="">Tahun</option> </select>
+        </div>
+       </div><button onclick="handleConfirm()" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-semibold py-3 rounded-xl transition-all mt-4 shadow-lg hover:shadow-xl"> Submit </button>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- TEST START PAGE -->
+  <div id="testStartPage" class="page flex-col min-h-full">
+   <header class="bg-blue-700 text-white py-4 px-6 shadow-lg">
+    <div class="flex items-center justify-between max-w-6xl mx-auto">
+     <div class="flex items-center gap-3">
+      <div class="bg-white rounded-full w-10 h-10 flex items-center justify-center overflow-hidden"><img src="https://freeimage.host/i/KQLmjO7" alt="Logo" class="w-8 h-8 object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-6 h-6 text-blue-600\' fill=\'currentColor\' viewBox=\'0 0 24 24\'><path d=\'M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z\'/></svg>';" loading="lazy">
+      </div>
+      <div>
+       <h1 class="font-semibold text-lg">Assesmen Sumatif Tengah Semester</h1>
+       <p class="text-blue-200 text-xs">MTS Al-Ikhwan Klitih</p>
+      </div>
+     </div>
+     <div class="flex items-center gap-2 bg-blue-600 px-4 py-2 rounded-lg">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+      </svg><span id="startUsername" class="text-sm font-medium">Peserta</span>
+     </div>
+    </div>
+   </header>
+   <div class="flex-1 flex items-center justify-center p-6">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-lg w-full text-center relative overflow-hidden fade-in">
+     <div class="absolute inset-0 opacity-5 flex items-center justify-center">
+      <svg class="w-64 h-64" fill="currentColor" viewbox="0 0 24 24"><path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z" />
+      </svg>
+     </div>
+     <div class="relative z-10">
+      <div class="bg-blue-100 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6">
+       <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+       </svg>
+      </div>
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">Konfirmasi Ujian</h2>
+      <div class="space-y-4 text-left bg-gray-50 rounded-xl p-6 mb-6">
+       <div class="flex justify-between items-center py-2 border-b border-gray-200"><span class="text-gray-600">Nama Tes</span> <span class="font-semibold text-gray-800">Relasi dan Fungsi</span>
+       </div>
+       <div class="flex justify-between items-center py-2 border-b border-gray-200"><span class="text-gray-600">Jenis Tes</span> <span class="font-semibold text-gray-800">Pilihan Ganda</span>
+       </div>
+       <div class="flex justify-between items-center py-2 border-b border-gray-200"><span class="text-gray-600">Jumlah Soal</span> <span class="font-semibold text-gray-800">50 Soal</span>
+       </div>
+       <div class="flex justify-between items-center py-2"><span class="text-gray-600">Alokasi Waktu</span> <span class="font-semibold text-gray-800">90 Menit</span>
+       </div>
+      </div><button onclick="startTest()" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white font-bold py-4 rounded-xl transition-all transform hover:scale-[1.02] shadow-lg hover:shadow-xl text-lg"> MULAI </button>
+     </div>
+    </div>
+   </div>
+  </div><!-- EXAM PAGE -->
+  <div id="examPage" class="page flex-col min-h-full">
+   <header class="bg-blue-700 text-white py-3 px-4 shadow-lg">
+    <div class="flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <div class="bg-white rounded-full w-8 h-8 flex items-center justify-center overflow-hidden"><img src="https://freeimage.host/i/KQLmjO7" alt="Logo" class="w-6 h-6 object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-5 h-5 text-blue-600\' fill=\'currentColor\' viewBox=\'0 0 24 24\'><path d=\'M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z\'/></svg>';" loading="lazy">
+      </div>
+      <div>
+       <h1 class="font-semibold text-sm md:text-base">SOAL Relasi dan Fungsi</h1>
+       <p class="text-blue-200 text-xs hidden md:block">Assesmen Sumatif Tengah Semester</p>
+      </div>
+     </div>
+     <div class="flex items-center gap-2 md:gap-4">
+      <div id="timerBox" class="bg-red-500 px-3 py-1.5 rounded-lg flex items-center gap-2">
+       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg><span id="timer" class="font-mono font-bold text-sm">90:00</span>
+      </div><button onclick="toggleQuestionList()" class="bg-blue-600 hover:bg-blue-500 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors flex items-center gap-1">
+       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+       </svg><span class="hidden md:inline">Daftar Soal</span> </button>
+      <div class="flex items-center gap-2 bg-blue-600 px-3 py-1.5 rounded-lg">
+       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+       </svg><span id="examUsername" class="text-sm font-medium hidden md:inline">Peserta</span>
+      </div>
+     </div>
+    </div>
+   </header><!-- Question Content -->
+   <div class="flex-1 p-4 md:p-6 overflow-auto">
+    <div class="max-w-4xl mx-auto">
+     <div class="bg-white rounded-2xl shadow-xl p-6 md:p-8 fade-in">
+      <div class="flex items-center gap-3 mb-6"><span id="questionNumber" class="bg-blue-600 text-white px-4 py-2 rounded-lg font-bold">Soal 1</span> <span id="questionDifficulty" class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">Mudah</span>
+      </div>
+      <div id="questionText" class="text-gray-800 text-lg mb-8 leading-relaxed"><!-- Question will be inserted here -->
+      </div>
+      <div id="optionsContainer" class="space-y-3"><!-- Options will be inserted here -->
+      </div>
+     </div><!-- Navigation -->
+     <div class="flex justify-between items-center mt-6 gap-2"><button onclick="prevQuestion()" id="prevBtn" class="bg-white hover:bg-gray-50 text-gray-700 font-medium py-3 px-4 md:px-6 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+       </svg><span class="hidden md:inline">Soal Sebelumnya</span> </button> <button onclick="markDoubt()" id="doubtBtn" class="bg-orange-500 hover:bg-orange-600 text-white font-medium py-3 px-4 md:px-6 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+       </svg><span class="hidden md:inline">Ragu-Ragu</span> </button> <button onclick="nextQuestion()" id="nextBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-4 md:px-6 rounded-xl transition-all shadow-md hover:shadow-lg flex items-center gap-2"> <span class="hidden md:inline">Soal Selanjutnya</span>
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+       </svg></button>
+     </div>
+    </div>
+   </div><!-- Question List Modal -->
+   <div id="questionListModal" class="fixed inset-0 modal-overlay z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[80%] overflow-hidden fade-in">
+     <div class="bg-blue-700 text-white p-4 flex justify-between items-center">
+      <h3 class="font-bold text-lg">Daftar Soal</h3><button onclick="toggleQuestionList()" class="hover:bg-blue-600 p-2 rounded-lg transition-colors">
+       <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+       </svg></button>
+     </div>
+     <div class="p-4 overflow-auto max-h-96">
+      <div class="flex gap-2 mb-4 text-sm">
+       <div class="flex items-center gap-1">
+        <span class="w-4 h-4 bg-blue-500 rounded"></span> Sedang dikerjakan
+       </div>
+       <div class="flex items-center gap-1">
+        <span class="w-4 h-4 bg-green-500 rounded"></span> Sudah dijawab
+       </div>
+       <div class="flex items-center gap-1">
+        <span class="w-4 h-4 bg-orange-500 rounded"></span> Ragu-ragu
+       </div>
+      </div>
+      <div id="questionGrid" class="grid grid-cols-10 gap-2"><!-- Question buttons will be inserted here -->
+      </div>
+     </div>
+     <div class="p-4 border-t bg-gray-50"><button onclick="finishExam()" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-3 rounded-xl transition-colors"> Selesai &amp; Kumpulkan </button>
+     </div>
+    </div>
+   </div>
+  </div><!-- ADMIN RESULTS PAGE -->
+  <div id="adminResultPage" class="page flex-col min-h-full">
+   <header class="bg-purple-700 text-white py-4 px-6 shadow-lg">
+    <div class="flex items-center justify-between max-w-7xl mx-auto">
+     <div class="flex items-center gap-3">
+      <div class="bg-white rounded-full w-10 h-10 flex items-center justify-center overflow-hidden"><img src="https://freeimage.host/i/KQLmjO7" alt="Logo" class="w-8 h-8 object-contain" onerror="this.style.display='none'; this.parentElement.innerHTML='<svg class=\'w-6 h-6 text-purple-600\' fill=\'currentColor\' viewBox=\'0 0 24 24\'><path d=\'M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3z\'/></svg>';" loading="lazy">
+      </div>
+      <div>
+       <h1 class="font-semibold text-lg">Admin Panel - Hasil Ujian</h1>
+       <p class="text-purple-200 text-xs">MTS Al-Ikhwan Klitih</p>
+      </div>
+     </div><button onclick="handleAdminLogout()" class="bg-purple-600 hover:bg-purple-500 px-4 py-2 rounded-lg text-sm font-medium transition-colors">Logout</button>
+    </div>
+   </header>
+   <div class="flex-1 p-6 overflow-auto bg-gray-50">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="text-2xl font-bold text-gray-800 mb-6">Data Hasil Ujian Siswa</h2>
+     <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+      <div class="overflow-x-auto">
+       <table class="w-full">
+        <thead>
+         <tr class="bg-purple-700 text-white">
+          <th class="px-6 py-4 text-left font-semibold">No</th>
+          <th class="px-6 py-4 text-left font-semibold">Nama Siswa</th>
+          <th class="px-6 py-4 text-left font-semibold">Kelas</th>
+          <th class="px-6 py-4 text-center font-semibold">Dijawab</th>
+          <th class="px-6 py-4 text-center font-semibold">Tidak Dijawab</th>
+          <th class="px-6 py-4 text-center font-semibold">Ragu-ragu</th>
+          <th class="px-6 py-4 text-left font-semibold">Waktu Selesai</th>
+          <th class="px-6 py-4 text-center font-semibold">Detail</th>
+         </tr>
+        </thead>
+        <tbody id="resultsTableBody" class="divide-y divide-gray-200">
+         <!-- Results will be inserted here -->
+        </tbody>
+       </table>
+      </div>
+      <div id="emptyState" class="text-center py-12 text-gray-500">
+       <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4" />
+       </svg>
+       <p class="text-lg font-medium">Belum ada hasil ujian</p>
+       <p class="text-sm">Siswa yang telah menyelesaikan ujian akan tampil di sini</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div><!-- ADMIN DETAIL MODAL -->
+  <div id="adminDetailModal" class="fixed inset-0 modal-overlay z-50 hidden items-center justify-center p-4">
+   <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full max-h-[90%] overflow-hidden fade-in">
+    <div class="bg-purple-700 text-white p-6 flex justify-between items-center">
+     <h3 class="font-bold text-lg">Detail Jawaban Siswa</h3><button onclick="closeDetailModal()" class="hover:bg-purple-600 p-2 rounded-lg transition-colors">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    </div>
+    <div class="p-6 overflow-auto max-h-96">
+     <div id="detailContent" class="space-y-4">
+      <!-- Detail will be inserted here -->
+     </div>
+    </div>
+   </div>
+  </div>
+  <div id="resultPage" class="page flex-col items-center justify-center min-h-full p-4">
+   <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full text-center fade-in">
+    <div class="bg-green-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
+     <svg class="w-12 h-12 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+     </svg>
+    </div>
+    <h2 class="text-2xl font-bold text-gray-800 mb-2">Ujian Selesai!</h2>
+    <p class="text-gray-600 mb-6">Terima kasih sudah mengikuti ujian</p>
+    <div class="bg-gray-50 rounded-xl p-6 mb-6 text-left space-y-3">
+     <div class="flex justify-between"><span class="text-gray-600">Nama</span> <span id="resultName" class="font-semibold">-</span>
+     </div>
+     <div class="flex justify-between"><span class="text-gray-600">Total Soal</span> <span class="font-semibold">50</span>
+     </div>
+     <div class="flex justify-between"><span class="text-gray-600">Dijawab</span> <span id="resultAnswered" class="font-semibold text-green-600">-</span>
+     </div>
+     <div class="flex justify-between"><span class="text-gray-600">Tidak Dijawab</span> <span id="resultUnanswered" class="font-semibold text-red-600">-</span>
+     </div>
+     <div class="flex justify-between"><span class="text-gray-600">Ragu-ragu</span> <span id="resultDoubt" class="font-semibold text-orange-600">-</span>
+     </div>
+    </div><button onclick="location.reload()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-xl transition-colors"> Kembali ke Login </button>
+   </div>
+  </div>
+  <script>
+    // Configuration
+    const defaultConfig = {
+      school_name: 'MTS Al-Ikhwan Klitih',
+      test_name: 'Assesmen Sumatif Tengah Semester',
+      subject_name: 'Relasi dan Fungsi'
+    };
+    
+    let config = { ...defaultConfig };
+    
+    // State
+    let currentUser = { name: '', class: '' };
+    let currentQuestion = 0;
+    let answers = new Array(50).fill(null);
+    let doubts = new Array(50).fill(false);
+    let shuffledQuestions = [];
+    let timeLeft = 90 * 60; // 90 minutes in seconds
+    let timerInterval = null;
+    
+    // Question Bank - 30 Easy + 20 Medium = 50 Questions on Relations and Functions
+    const questionBank = {
+      easy: [
+        { q: "Relasi dari himpunan A ke himpunan B adalah...", o: ["Aturan yang memasangkan anggota A dengan anggota B", "Himpunan semua pasangan terurut", "Fungsi satu-satu", "Pemetaan surjektif"], a: 0 },
+        { q: "Jika A = {1, 2, 3} dan B = {a, b}, maka (2, b) adalah...", o: ["Anggota A × B", "Bukan anggota A × B", "Fungsi", "Relasi"], a: 0 },
+        { q: "Domain dari fungsi f adalah...", o: ["Himpunan semua nilai x yang dipetakan", "Himpunan semua nilai y", "Himpunan pasangan terurut", "Grafik fungsi"], a: 0 },
+        { q: "Range dari fungsi f adalah...", o: ["Himpunan semua hasil pemetaan", "Himpunan semua nilai x", "Domain fungsi", "Grafik fungsi"], a: 0 },
+        { q: "Notasi f : A → B dibaca...", o: ["Fungsi f dari A ke B", "A sama dengan B", "A subset B", "B subset A"], a: 0 },
+        { q: "Jika f(x) = 2x, maka f(3) = ...", o: ["6", "5", "9", "8"], a: 0 },
+        { q: "Jika f(x) = x + 5, maka f(2) = ...", o: ["7", "3", "10", "5"], a: 0 },
+        { q: "Jika f(x) = 3x - 1, maka f(4) = ...", o: ["11", "12", "13", "10"], a: 0 },
+        { q: "Diagram panah digunakan untuk menyatakan...", o: ["Relasi atau fungsi", "Hanya himpunan", "Hanya bilangan", "Operasi aljabar"], a: 0 },
+        { q: "Pasangan terurut (a, b) artinya...", o: ["a adalah anggota pertama, b anggota kedua", "a dan b sama", "b adalah anggota pertama", "Tidak ada urutan"], a: 0 },
+        { q: "Jika f(x) = x², maka f(5) = ...", o: ["25", "10", "15", "20"], a: 0 },
+        { q: "Fungsi f(x) = 2x + 1 adalah fungsi...", o: ["Linear", "Kuadrat", "Kubik", "Eksponen"], a: 0 },
+        { q: "Himpunan A = {1, 2, 3}, banyak anggota A adalah...", o: ["3", "2", "1", "6"], a: 0 },
+        { q: "Jika f(x) = x - 3, maka f(10) = ...", o: ["7", "13", "30", "3"], a: 0 },
+        { q: "Kodomain adalah...", o: ["Himpunan kawan yang mungkin dipetakan", "Himpunan asal", "Domain", "Range"], a: 0 },
+        { q: "Relasi 'kurang dari' dari A = {1, 2} ke B = {3, 4} adalah...", o: ["{(1,3), (1,4), (2,3), (2,4)}", "{(3,1), (4,2)}", "{(1,1), (2,2)}", "Himpunan kosong"], a: 0 },
+        { q: "Jika f(x) = 4x, maka f(0) = ...", o: ["0", "4", "1", "-4"], a: 0 },
+        { q: "Diagram kartesius menunjukkan relasi dalam bentuk...", o: ["Titik-titik koordinat", "Panah", "Himpunan pasangan", "Tabel"], a: 0 },
+        { q: "Jika f(x) = x + 1, maka f(-1) = ...", o: ["0", "2", "-1", "1"], a: 0 },
+        { q: "A × B disebut...", o: ["Hasil kali kartesian", "Irisan", "Gabungan", "Selisih"], a: 0 },
+        { q: "Jika f(x) = 5x, maka f(2) = ...", o: ["10", "7", "5", "15"], a: 0 },
+        { q: "Fungsi f(x) = x + 10, maka f(5) = ...", o: ["15", "5", "10", "20"], a: 0 },
+        { q: "Jika f(x) = x/2, maka f(8) = ...", o: ["4", "2", "8", "16"], a: 0 },
+        { q: "Banyak anggota dari A = {a, b, c, d} adalah...", o: ["4", "3", "2", "5"], a: 0 },
+        { q: "Jika f(x) = 3x + 2, maka f(1) = ...", o: ["5", "3", "2", "6"], a: 0 },
+        { q: "Fungsi f(x) = x² dengan x = 2, maka f(2) = ...", o: ["4", "2", "8", "6"], a: 0 },
+        { q: "Relasi dari {1, 2} ke {p, q} dapat dinyatakan dengan...", o: ["Diagram panah", "Himpunan", "Bilangan", "Garis"], a: 0 },
+        { q: "Jika f(x) = -x, maka f(3) = ...", o: ["-3", "3", "0", "6"], a: 0 },
+        { q: "Fungsi f(x) = 2x - 3, maka f(0) = ...", o: ["-3", "2", "3", "-2"], a: 0 },
+        { q: "Pasangan terurut (3, a) artinya...", o: ["3 adalah elemen pertama, a elemen kedua", "a adalah elemen pertama", "3 dan a sama", "Tidak berurutan"], a: 0 },
+        { q: "Jika f(x) = x + 100, maka f(0) = ...", o: ["100", "0", "10", "1"], a: 0 }
+      ],
+      medium: [
+        { q: "Diketahui f(x) = 2x + 3. Jika f(a) = 11, maka a = ...", o: ["4", "3", "5", "6"], a: 0 },
+        { q: "Fungsi f(x) = 3x - 2 memiliki f(x) = 10, maka x = ...", o: ["4", "3", "5", "2"], a: 0 },
+        { q: "Banyaknya fungsi dari A = {1, 2} ke B = {a, b, c} adalah...", o: ["9", "6", "8", "12"], a: 0 },
+        { q: "Jika f(x) = ax + 2 dan f(3) = 11, maka a = ...", o: ["3", "2", "4", "5"], a: 0 },
+        { q: "Fungsi f : x → 2x - 1 maka f(5) - f(2) = ...", o: ["6", "5", "7", "8"], a: 0 },
+        { q: "Diketahui f(x) = x² - 4. Nilai f(3) = ...", o: ["5", "9", "13", "-1"], a: 0 },
+        { q: "Jika f(x) = 5x - 3 dan g(x) = x + 2, maka f(2) + g(3) = ...", o: ["12", "10", "14", "8"], a: 0 },
+        { q: "Banyak relasi dari A = {1, 2} ke B = {a, b} adalah...", o: ["16", "4", "8", "2"], a: 0 },
+        { q: "Fungsi f(x) = x² + 2x, maka f(-1) = ...", o: ["-1", "1", "0", "3"], a: 0 },
+        { q: "Jika f(x) = (x+1)/(x-1), maka f(3) = ...", o: ["2", "1", "3", "4"], a: 0 },
+        { q: "Diketahui f(x) = 3x + a, f(2) = 10. Nilai a = ...", o: ["4", "3", "5", "6"], a: 0 },
+        { q: "Fungsi f : R → R dengan f(x) = |x - 2|, maka f(0) = ...", o: ["2", "0", "-2", "4"], a: 0 },
+        { q: "Jika A = {1, 2, 3} dan f(x) = 2x, maka range f = ...", o: ["{2, 4, 6}", "{1, 2, 3}", "{1, 4, 9}", "{3, 5, 7}"], a: 0 },
+        { q: "Fungsi f(x) = x² - 1, nilai x jika f(x) = 8 adalah...", o: ["3 atau -3", "2 atau -2", "4 atau -4", "1 atau -1"], a: 0 },
+        { q: "Jika f(x) = 2x - 1 dan g(x) = x², maka f(g(2)) = ...", o: ["7", "8", "6", "9"], a: 0 },
+        { q: "Fungsi f(x) = ax² jika f(2) = 12, maka a = ...", o: ["3", "2", "4", "6"], a: 0 },
+        { q: "Diketahui f(x) = 4 - x, maka f(f(1)) = ...", o: ["1", "3", "2", "4"], a: 0 },
+        { q: "Jika f(x) = x + 3 dan (f∘f)(x) = ...", o: ["x + 6", "x + 9", "2x + 3", "x + 3"], a: 0 },
+        { q: "Fungsi f : {1,2,3} → {a,b,c} yang merupakan fungsi bijektif jika...", o: ["Setiap anggota dipetakan tepat satu", "Ada anggota tidak dipetakan", "Satu anggota ke banyak", "Domain kosong"], a: 0 },
+        { q: "Jika f(x) = 2x + b dan grafik melalui (1, 5), maka b = ...", o: ["3", "2", "4", "5"], a: 0 }
+      ]
+    };
+    
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (newConfig) => {
+          config = { ...defaultConfig, ...newConfig };
+        },
+        mapToCapabilities: (cfg) => ({
+          recolorables: [],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (cfg) => new Map([
+          ['school_name', cfg.school_name || defaultConfig.school_name],
+          ['test_name', cfg.test_name || defaultConfig.test_name],
+          ['subject_name', cfg.subject_name || defaultConfig.subject_name]
+        ])
+      });
+    }
+    
+    // Populate date dropdowns
+    function populateDateDropdowns() {
+      const daySelect = document.getElementById('birthDay');
+      const yearSelect = document.getElementById('birthYear');
+      
+      for (let i = 1; i <= 31; i++) {
+        daySelect.innerHTML += `<option value="${i}">${i}</option>`;
+      }
+      
+      const currentYear = new Date().getFullYear();
+      for (let i = currentYear - 10; i >= currentYear - 20; i--) {
+        yearSelect.innerHTML += `<option value="${i}">${i}</option>`;
+      }
+    }
+    
+    // Shuffle array
+    function shuffleArray(arr) {
+      const newArr = [...arr];
+      for (let i = newArr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArr[i], newArr[j]] = [newArr[j], newArr[i]];
+      }
+      return newArr;
+    }
+    
+    // Generate shuffled questions
+    function generateQuestions() {
+      const easy = shuffleArray(questionBank.easy).slice(0, 30);
+      const medium = shuffleArray(questionBank.medium).slice(0, 20);
+      
+      shuffledQuestions = [
+        ...easy.map((q, i) => ({ ...q, difficulty: 'Mudah', originalIndex: i })),
+        ...medium.map((q, i) => ({ ...q, difficulty: 'Sedang', originalIndex: i }))
+      ];
+      
+      shuffledQuestions = shuffleArray(shuffledQuestions);
+    }
+    
+    // Show page
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+    
+    // Handle login
+    function handleLogin() {
+      const name = document.getElementById('loginName').value.trim();
+      const kelas = document.getElementById('loginClass').value;
+      
+      if (!name) {
+        showInlineMessage('loginName', 'Nama harus diisi');
+        return;
+      }
+      if (!kelas) {
+        showInlineMessage('loginClass', 'Pilih kelas terlebih dahulu');
+        return;
+      }
+      
+      currentUser = { name, class: kelas };
+      document.getElementById('confirmName').value = name;
+      document.getElementById('confirmUsername').textContent = name;
+      showPage('confirmPage');
+    }
+    
+    // Select role
+    function selectRole(role) {
+      if (role === 'student') {
+        showPage('loginPage');
+      } else if (role === 'admin') {
+        showPage('adminLoginPage');
+      }
+    }
+    
+    // Back to role
+    function backToRole() {
+      document.getElementById('loginName').value = '';
+      document.getElementById('loginClass').value = '';
+      document.getElementById('adminUsername').value = '';
+      document.getElementById('adminPassword').value = '';
+      showPage('roleSelectPage');
+    }
+    
+    // Handle admin login
+    function handleAdminLogin() {
+      const username = document.getElementById('adminUsername').value.trim();
+      const password = document.getElementById('adminPassword').value.trim();
+      
+      if (username === 'admin' && password === 'admin') {
+        loadAdminResults();
+        showPage('adminResultPage');
+      } else {
+        showInlineMessage('adminUsername', 'Username atau password salah');
+      }
+    }
+    
+    // Handle admin logout
+    function handleAdminLogout() {
+      document.getElementById('adminUsername').value = '';
+      document.getElementById('adminPassword').value = '';
+      backToRole();
+    }
+    
+    // Show inline message
+    function showInlineMessage(inputId, message) {
+      const input = document.getElementById(inputId);
+      const existing = input.parentElement.querySelector('.error-msg');
+      if (existing) existing.remove();
+      
+      const msgEl = document.createElement('p');
+      msgEl.className = 'error-msg text-red-500 text-xs mt-1';
+      msgEl.textContent = message;
+      input.parentElement.appendChild(msgEl);
+      input.classList.add('border-red-500');
+      
+      setTimeout(() => {
+        msgEl.remove();
+        input.classList.remove('border-red-500');
+      }, 3000);
+    }
+    
+    // Handle confirmation
+    function handleConfirm() {
+      const day = document.getElementById('birthDay').value;
+      const month = document.getElementById('birthMonth').value;
+      const year = document.getElementById('birthYear').value;
+      
+      if (!day || !month || !year) {
+        showInlineMessage('birthDay', 'Tanggal lahir harus lengkap');
+        return;
+      }
+      
+      document.getElementById('startUsername').textContent = currentUser.name;
+      showPage('testStartPage');
+    }
+    
+    // Start test
+    function startTest() {
+      generateQuestions();
+      document.getElementById('examUsername').textContent = currentUser.name;
+      showPage('examPage');
+      renderQuestion();
+      startTimer();
+    }
+    
+    // Render question
+    function renderQuestion() {
+      const q = shuffledQuestions[currentQuestion];
+      document.getElementById('questionNumber').textContent = `Soal ${currentQuestion + 1}`;
+      
+      const diffEl = document.getElementById('questionDifficulty');
+      diffEl.textContent = q.difficulty;
+      diffEl.className = 'px-3 py-1 rounded-full text-xs font-medium ' + 
+        (q.difficulty === 'Mudah' ? 'bg-green-100 text-green-700' : 
+         q.difficulty === 'Sedang' ? 'bg-yellow-100 text-yellow-700' : 
+         'bg-red-100 text-red-700');
+      
+      document.getElementById('questionText').innerHTML = q.q;
+      
+      const optionsHTML = q.o.map((opt, i) => `
+        <label class="radio-option flex items-center gap-4 p-4 border-2 border-gray-200 rounded-xl cursor-pointer hover:border-blue-300 transition-all">
+          <input type="radio" name="answer" value="${i}" ${answers[currentQuestion] === i ? 'checked' : ''} onchange="selectAnswer(${i})" class="hidden">
+          <span class="radio-circle w-6 h-6 rounded-full border-2 border-gray-300 flex items-center justify-center flex-shrink-0"></span>
+          <span class="flex-1">${String.fromCharCode(65 + i)}. ${opt}</span>
+        </label>
+      `).join('');
+      
+      document.getElementById('optionsContainer').innerHTML = optionsHTML;
+      
+      // Update doubt button
+      const doubtBtn = document.getElementById('doubtBtn');
+      if (doubts[currentQuestion]) {
+        doubtBtn.classList.add('ring-2', 'ring-orange-300');
+      } else {
+        doubtBtn.classList.remove('ring-2', 'ring-orange-300');
+      }
+      
+      // Update nav buttons
+      document.getElementById('prevBtn').disabled = currentQuestion === 0;
+      document.getElementById('nextBtn').textContent = currentQuestion === 49 ? 'Selesai' : '';
+      document.getElementById('nextBtn').innerHTML = currentQuestion === 49 ? 
+        '<span class="hidden md:inline">Selesai</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>' :
+        '<span class="hidden md:inline">Soal Selanjutnya</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>';
+    }
+    
+    // Select answer
+    function selectAnswer(index) {
+      answers[currentQuestion] = index;
+    }
+    
+    // Navigation
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+      }
+    }
+    
+    function nextQuestion() {
+      if (currentQuestion < 49) {
+        currentQuestion++;
+        renderQuestion();
+      } else {
+        toggleQuestionList();
+      }
+    }
+    
+    // Mark doubt
+    function markDoubt() {
+      doubts[currentQuestion] = !doubts[currentQuestion];
+      renderQuestion();
+    }
+    
+    // Toggle question list
+    function toggleQuestionList() {
+      const modal = document.getElementById('questionListModal');
+      const isHidden = modal.classList.contains('hidden');
+      
+      if (isHidden) {
+        renderQuestionGrid();
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+    
+    // Render question grid
+    function renderQuestionGrid() {
+      const grid = document.getElementById('questionGrid');
+      grid.innerHTML = '';
+      
+      for (let i = 0; i < 50; i++) {
+        let btnClass = 'question-nav-btn w-10 h-10 rounded-lg font-medium transition-all flex items-center justify-center ';
+        
+        if (i === currentQuestion) {
+          btnClass += 'current';
+        } else if (doubts[i]) {
+          btnClass += 'doubt';
+        } else if (answers[i] !== null) {
+          btnClass += 'answered';
+        } else {
+          btnClass += 'bg-gray-200 hover:bg-gray-300 text-gray-700';
+        }
+        
+        grid.innerHTML += `<button class="${btnClass}" onclick="goToQuestion(${i})">${i + 1}</button>`;
+      }
+    }
+    
+    // Go to specific question
+    function goToQuestion(index) {
+      currentQuestion = index;
+      renderQuestion();
+      toggleQuestionList();
+    }
+    
+    // Timer
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        document.getElementById('timer').textContent = 
+          `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        
+        if (timeLeft <= 300) {
+          document.getElementById('timerBox').classList.add('animate-pulse');
+        }
+        
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          finishExam();
+        }
+      }, 1000);
+    }
+    
+    // Finish exam
+    function finishExam() {
+      clearInterval(timerInterval);
+      
+      const answered = answers.filter(a => a !== null).length;
+      const unanswered = 50 - answered;
+      const doubtCount = doubts.filter(d => d).length;
+      
+      const birthDate = `${document.getElementById('birthDay').value}-${document.getElementById('birthMonth').value}-${document.getElementById('birthYear').value}`;
+      
+      const resultData = {
+        name: currentUser.name,
+        class: currentUser.class,
+        gender: document.getElementById('confirmGender').value,
+        birth_date: birthDate,
+        answers: answers.join(','),
+        doubts: doubts.join(','),
+        answered_count: answered,
+        unanswered_count: unanswered,
+        doubt_count: doubtCount,
+        completed_at: new Date().toISOString()
+      };
+      
+      // Save to data SDK
+      if (window.dataSdk) {
+        window.dataSdk.create(resultData).then((result) => {
+          if (result.isOk) {
+            document.getElementById('resultName').textContent = currentUser.name;
+            document.getElementById('resultAnswered').textContent = answered;
+            document.getElementById('resultUnanswered').textContent = unanswered;
+            document.getElementById('resultDoubt').textContent = doubtCount;
+            showPage('resultPage');
+          }
+        });
+      } else {
+        document.getElementById('resultName').textContent = currentUser.name;
+        document.getElementById('resultAnswered').textContent = answered;
+        document.getElementById('resultUnanswered').textContent = unanswered;
+        document.getElementById('resultDoubt').textContent = doubtCount;
+        showPage('resultPage');
+      }
+    }
+    
+    // Load admin results
+    async function loadAdminResults() {
+      if (!window.dataSdk) {
+        document.getElementById('emptyState').style.display = 'block';
+        return;
+      }
+      
+      // This is handled by the data SDK's onDataChanged handler
+    }
+    
+    // Show detail modal
+    function showDetail(index, data) {
+      const modal = document.getElementById('adminDetailModal');
+      const content = document.getElementById('detailContent');
+      
+      const answersArray = data.answers.split(',').map(a => a === 'null' ? null : parseInt(a));
+      const doubtsArray = data.doubts.split(',').map(d => d === 'true');
+      
+      let html = `
+        <div class="space-y-2 mb-4">
+          <p><strong>Nama:</strong> ${data.name}</p>
+          <p><strong>Kelas:</strong> ${data.class}</p>
+          <p><strong>Jenis Kelamin:</strong> ${data.gender === 'L' ? 'Laki-laki' : 'Perempuan'}</p>
+          <p><strong>Tanggal Lahir:</strong> ${data.birth_date}</p>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-4 text-center">
+          <div class="bg-green-100 p-2 rounded"><p class="text-sm text-gray-600">Dijawab</p><p class="font-bold text-green-600">${data.answered_count}</p></div>
+          <div class="bg-red-100 p-2 rounded"><p class="text-sm text-gray-600">Tidak Dijawab</p><p class="font-bold text-red-600">${data.unanswered_count}</p></div>
+          <div class="bg-orange-100 p-2 rounded"><p class="text-sm text-gray-600">Ragu-ragu</p><p class="font-bold text-orange-600">${data.doubt_count}</p></div>
+        </div>
+        <div class="border-t pt-4">
+          <p class="font-semibold mb-2">Detail Jawaban:</p>
+          <div class="grid grid-cols-10 gap-1 text-xs">
+      `;
+      
+      for (let i = 0; i < 50; i++) {
+        const isAnswered = answersArray[i] !== null;
+        const isDoubt = doubtsArray[i];
+        
+        let bgColor = 'bg-gray-200';
+        if (isDoubt) bgColor = 'bg-orange-300';
+        else if (isAnswered) bgColor = 'bg-green-300';
+        
+        html += `<div class="${bgColor} p-1 rounded text-center font-semibold">${i + 1}</div>`;
+      }
+      
+      html += `</div>`;
+      content.innerHTML = html;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    
+    // Close detail modal
+    function closeDetailModal() {
+      const modal = document.getElementById('adminDetailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    
+    // Data SDK initialization
+    if (window.dataSdk) {
+      window.dataSdk.init({
+        onDataChanged(data) {
+          const tbody = document.getElementById('resultsTableBody');
+          const emptyState = document.getElementById('emptyState');
+          
+          if (data.length === 0) {
+            emptyState.style.display = 'block';
+            tbody.innerHTML = '';
+            return;
+          }
+          
+          emptyState.style.display = 'none';
+          tbody.innerHTML = data.map((item, index) => `
+            <tr class="hover:bg-gray-50 transition-colors">
+              <td class="px-6 py-4 text-gray-700">${index + 1}</td>
+              <td class="px-6 py-4 text-gray-700 font-medium">${item.name}</td>
+              <td class="px-6 py-4 text-gray-700">${item.class}</td>
+              <td class="px-6 py-4 text-center text-green-600 font-semibold">${item.answered_count}</td>
+              <td class="px-6 py-4 text-center text-red-600 font-semibold">${item.unanswered_count}</td>
+              <td class="px-6 py-4 text-center text-orange-600 font-semibold">${item.doubt_count}</td>
+              <td class="px-6 py-4 text-sm text-gray-600">${new Date(item.completed_at).toLocaleString('id-ID')}</td>
+              <td class="px-6 py-4 text-center">
+                <button onclick='showDetail(${index}, ${JSON.stringify(item).replace(/'/g, "&apos;")})' class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                  Lihat
+                </button>
+              </td>
+            </tr>
+          `).join('');
+        }
+      });
+    }
+    
+    // Initialize
+    populateDateDropdowns();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d3266169486c9b5',t:'MTc3MTk3MjEzNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
